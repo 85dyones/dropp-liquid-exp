@@ -183,6 +183,45 @@ button { font-family: inherit; color: #1C1A16; }
 .nav button:disabled { cursor: not-allowed; }
 .nav button:disabled svg { opacity: 0.6; }
 .nav svg { width: 22px; height: 22px; }
+.cid-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd { padding: 13px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; border-radius: 4px; }
+.fd-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fd-quem { display: grid; gap: 1px; min-width: 0; }
+.fd-nome { font-weight: 800; font-size: 16px; line-height: 1.25; }
+.fd-onde { font-family: "Courier Prime", "Courier New", monospace; font-size: 12px; color: #5B5344; }
+.fd-quando { font-family: "Courier Prime", "Courier New", monospace; font-size: 11.5px; color: #5B5344; white-space: nowrap; flex: none; }
+.fd-tit { font-weight: 700; font-size: 15px; line-height: 1.35; }
+.fd-tx { font-size: 14.5px; line-height: 1.5; }
+.fd-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fd-oculto { padding: 12px 14px; border: 1.5px dashed #6A6151; display: grid; gap: 8px; justify-items: start; font-size: 13.5px; line-height: 1.4; color: #5B5344; border-radius: 4px; }
+.fd .st.solto { justify-self: start; }
+.foto-sim { height: 150px; border: 1.5px solid #1C1A16; background: repeating-linear-gradient(135deg, #E6DCC6 0 10px, #EFE6D2 10px 20px); display: flex; align-items: flex-end; padding: 8px; }
+.foto-sim span { font-family: "Courier Prime", "Courier New", monospace; font-size: 11.5px; background: #FAF6EC; padding: 2px 6px; border: 1px solid #1C1A16; }
+.mini-carimbo { justify-self: start; display: grid; justify-items: center; gap: 1px; padding: 6px 12px; border: 2.5px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; transform: rotate(-3deg); font-family: "Courier Prime", "Courier New", monospace; text-transform: uppercase; color: #0B7654; margin: 4px 0 2px 4px; }
+.mini-carimbo b { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 18px; line-height: 1; }
+.mini-carimbo span { font-size: 10px; letter-spacing: 0.16em; font-weight: 700; }
+.btn[aria-pressed="true"] { background: #1C1A16; color: #F8F3E7; }
+.area-txt { width: 100%; min-height: 120px; border: 1.5px solid #1C1A16; background: #FFFDF6; font: 15px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; padding: 10px; color: #1C1A16; resize: vertical; }
+.conta-car { font-family: "Courier Prime", "Courier New", monospace; font-size: 12px; color: #5B5344; justify-self: end; }
+.pv-l { display: grid; gap: 2px; }
+.pv-l b { font-size: 14.5px; }
+.story-mesa { display: grid; place-items: center; padding: 16px 0; background: #DDD4C0; border: 1.5px solid #1C1A16; }
+.story { width: 210px; background-color: #EFE8D8; background-image: radial-gradient(rgba(90, 65, 30, 0.06) 1px, transparent 1.3px); background-size: 4px 4px; border: 1.5px solid #1C1A16; box-shadow: 0 12px 26px -16px rgba(60, 45, 20, 0.55); padding: 14px 12px 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.story.s916 { aspect-ratio: 9 / 16; }
+.story.s45 { aspect-ratio: 4 / 5; }
+.story > * { flex: none; }
+.story-casa { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-size: 20px; line-height: 1; text-transform: uppercase; }
+.story-quem { font-family: "Courier Prime", "Courier New", monospace; font-size: 10.5px; line-height: 1.3; color: #5B5344; }
+.story .story-tx { font-size: 12.5px; line-height: 1.4; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.story .foto-sim { height: 84px; }
+.story.s45 .foto-sim { height: 52px; }
+.story .story-tx { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 10; }
+.story.s45 .story-tx { -webkit-line-clamp: 4; }
+.story .foto-sim span { font-size: 9.5px; }
+.story .mini-carimbo b { font-size: 15px; }
+.story-pe { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; border-top: 1px dotted rgba(28, 26, 22, 0.4); padding-top: 6px; font-family: "Courier Prime", "Courier New", monospace; font-size: 9.5px; }
+.story-pe .marca-pe { display: inline-flex; align-items: center; gap: 4px; }
+.story-pe svg { width: 10px; height: 12px; }
 @media (prefers-reduced-motion: reduce) { .sai-a, .sai-b, .carimbo.bate { animation: none; } .rl-feito, .rl-dot { transition: none; } }
 </style>
 </helmet>
@@ -357,6 +396,53 @@ button { font-family: inherit; color: #1C1A16; }
       </sc-for>
     </sc-if>
 
+    <sc-if value="{{tCidade}}" hint-placeholder-val="{{ false }}">
+      <div class="seg-row dois">
+        <sc-for list="{{cid.vistas}}" as="cv" hint-placeholder-count="2">
+          <button type="button" class="seg" aria-pressed="{{cv.on}}" onClick="{{cv.pick}}"><span class="seg-t">{{cv.t}}</span><span class="seg-s">{{cv.s}}</span></button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{tFeed}}" hint-placeholder-val="{{ false }}">
+      <div class="sec-cab">
+        <p class="titulo-bloco">Valência, esta semana</p>
+        <p class="nota">O que aconteceu na cidade e entre quem brindou com você. Sem curtidas contadas, sem seguidores e sem ranking. Tudo sai pronto para o seu Instagram.</p>
+      </div>
+      <div class="cid-botoes">
+        <button type="button" class="btn cheio peq" onClick="{{cid.escrever}}">+ Escrever na Cidade</button>
+        <button type="button" class="btn peq" onClick="{{cid.privacidade}}">O que vai para a Cidade</button>
+      </div>
+      <div class="tipos">
+        <sc-for list="{{cid.filtros}}" as="cf" hint-placeholder-count="4">
+          <button type="button" class="tipo-chip" aria-pressed="{{cf.on}}" onClick="{{cf.pick}}"><span class="tipo-n">({{cf.n}})</span>{{cf.t}}</button>
+        </sc-for>
+      </div>
+      <sc-for list="{{cid.itens}}" as="fd" hint-placeholder-count="4">
+        <sc-if value="{{fd.oculto}}" hint-placeholder-val="{{ false }}">
+          <div class="fd-oculto"><span>{{fd.ocultoTxt}}</span><button type="button" class="btn peq" onClick="{{fd.desfazer}}">Desfazer a denúncia</button></div>
+        </sc-if>
+        <sc-if value="{{fd.visivel}}" hint-placeholder-val="{{ true }}">
+          <div class="papel fd">
+            <div class="fd-cab"><span class="rot">{{fd.rot}}</span><span class="fd-quando">{{fd.quando}}</span></div>
+            <div class="fd-quem"><span class="fd-nome">{{fd.quem}}</span><span class="fd-onde">{{fd.onde}}</span></div>
+            <sc-if value="{{fd.temSelo}}" hint-placeholder-val="{{ false }}"><span class="{{fd.seloCls}}">{{fd.selo}}</span></sc-if>
+            <sc-if value="{{fd.temTit}}" hint-placeholder-val="{{ false }}"><span class="fd-tit">{{fd.tit}}</span></sc-if>
+            <sc-if value="{{fd.temCarimbo}}" hint-placeholder-val="{{ false }}"><span class="mini-carimbo"><span>{{fd.cTipo}}</span><b>{{fd.cTit}}</b><span>{{fd.cLinha}}</span></span></sc-if>
+            <p class="fd-tx">{{fd.tx}}</p>
+            <sc-if value="{{fd.temFoto}}" hint-placeholder-val="{{ false }}"><div class="foto-sim" role="img" aria-label="{{fd.fotoAlt}}"><span>{{fd.fotoLeg}}</span></div></sc-if>
+            <sc-if value="{{fd.temNotaPriv}}" hint-placeholder-val="{{ false }}"><span class="nota">{{fd.notaPriv}}</span></sc-if>
+            <div class="fd-acoes">
+              <sc-if value="{{fd.temCheers}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn peq" aria-pressed="{{fd.cheersOn}}" onClick="{{fd.cheers}}">{{fd.cheersRot}}</button></sc-if>
+              <sc-if value="{{fd.temAcao}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn peq" onClick="{{fd.acao}}">{{fd.acaoRot}}</button></sc-if>
+              <button type="button" class="btn peq" onClick="{{fd.compartilhar}}">Levar para o Instagram</button>
+              <sc-if value="{{fd.podeDenunciar}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn peq" onClick="{{fd.denunciar}}">Denunciar</button></sc-if>
+              <sc-if value="{{fd.podeApagar}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn peq" onClick="{{fd.apagar}}">Apagar</button></sc-if>
+            </div>
+          </div>
+        </sc-if>
+      </sc-for>
+      <p class="nota">{{cid.rodape}}</p>
+    </sc-if>
     <sc-if value="{{tAgenda}}" hint-placeholder-val="{{ false }}">
       <div class="sec-cab">
         <p class="titulo-bloco">Agenda do setor</p>
@@ -689,6 +775,83 @@ button { font-family: inherit; color: #1C1A16; }
       </div>
       <p class="nota">O Arquivo celebra o clássico. Ninguém no Arquivo tem nota.</p>
     </sc-if>
+
+    <sc-if value="{{tEscrever}}" hint-placeholder-val="{{ false }}">
+      <div class="sec-cab">
+        <span class="rot">Vai para Valência e para quem brindou com você</span>
+        <p class="nota">{{es2.quemVe}}</p>
+      </div>
+      <div class="campo">
+        <label class="rot" for="c-texto">O que você quer contar</label>
+        <textarea id="c-texto" class="area-txt" rows="5" value="{{es2.texto}}" onChange="{{es2.setTexto}}"></textarea>
+        <span class="conta-car">{{es2.conta}}</span>
+      </div>
+      <p class="nota">{{es2.rascunhoNota}}</p>
+      <button type="button" class="aceite" aria-pressed="{{es2.foto}}" onClick="{{es2.alternarFoto}}"><span class="aceite-box">{{es2.fotoMarca}}</span><span>{{es2.fotoTxt}}</span></button>
+      <sc-if value="{{es2.foto}}" hint-placeholder-val="{{ false }}"><div class="foto-sim" role="img" aria-label="Foto do lote LIM-022 na bancada"><span>foto: o lote LIM-022 na bancada</span></div></sc-if>
+      <div class="papel bloco">
+        <span class="rot">Regras da Cidade</span>
+        <ul class="chk regras-assin">
+          <sc-for list="{{es2.regras}}" as="rc" hint-placeholder-count="4"><li><span>→</span><span>{{rc.t}}</span></li></sc-for>
+        </ul>
+      </div>
+      <div class="acoes">
+        <button type="button" class="btn cheio largo" disabled="{{es2.bloqueado}}" onClick="{{es2.publicar}}">Publicar na Cidade</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tCompartilhar}}" hint-placeholder-val="{{ false }}">
+      <div class="seg-row dois">
+        <sc-for list="{{sh.formatos}}" as="sf" hint-placeholder-count="2">
+          <button type="button" class="seg" aria-pressed="{{sf.on}}" onClick="{{sf.pick}}"><span class="seg-t">{{sf.t}}</span><span class="seg-s">{{sf.s}}</span></button>
+        </sc-for>
+      </div>
+      <div class="story-mesa">
+        <div class="{{sh.cls}}">
+          <span class="story-casa">{{sh.casa}}</span>
+          <span class="story-quem">{{sh.quem}}</span>
+          <sc-if value="{{sh.temCarimbo}}" hint-placeholder-val="{{ false }}"><span class="mini-carimbo"><span>{{sh.cTipo}}</span><b>{{sh.cTit}}</b><span>{{sh.cLinha}}</span></span></sc-if>
+          <p class="story-tx">{{sh.tx}}</p>
+          <sc-if value="{{sh.temFoto}}" hint-placeholder-val="{{ false }}"><div class="foto-sim"><span>{{sh.fotoLeg}}</span></div></sc-if>
+          <div class="story-pe"><span>{{sh.link}}</span><span class="marca-pe"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#gota-oficial"></use></svg>DROPP · Liquid Experience</span></div>
+        </div>
+      </div>
+      <p class="nota">{{sh.credito}}</p>
+      <div class="acoes">
+        <button type="button" class="btn cheio largo" onClick="{{sh.abrir}}">Abrir no Instagram</button>
+        <button type="button" class="btn largo" onClick="{{sh.salvar}}">Salvar a imagem</button>
+      </div>
+      <p class="nota">O DROPP leva o seu trabalho para o Instagram em vez de disputar com ele. O link no story traz quem viu de volta para a prova.</p>
+    </sc-if>
+
+    <sc-if value="{{tDenunciar}}" hint-placeholder-val="{{ false }}">
+      <div class="sec-cab">
+        <span class="rot">{{dn.sobre}}</span>
+        <p class="nota">Escolha o motivo. Quem publicou não fica sabendo quem denunciou.</p>
+      </div>
+      <sc-for list="{{dn.motivos}}" as="mo" hint-placeholder-count="5">
+        <button type="button" class="aceite" aria-pressed="{{mo.on}}" onClick="{{mo.pick}}"><span class="aceite-box">{{mo.marca}}</span><span>{{mo.t}}</span></button>
+      </sc-for>
+      <div class="papel bloco">
+        <span class="rot">O que acontece depois</span>
+        <ul class="chk regras-assin">
+          <sc-for list="{{dn.passos}}" as="dp" hint-placeholder-count="4"><li><span>→</span><span>{{dp.t}}</span></li></sc-for>
+        </ul>
+      </div>
+      <div class="acoes">
+        <button type="button" class="btn cheio largo" disabled="{{dn.bloqueado}}" onClick="{{dn.mandar}}">Mandar a denúncia</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tPrivacidade}}" hint-placeholder-val="{{ false }}">
+      <p class="nota">Nada seu entra na Cidade sem você ligar. Cada item aparece só se as outras pessoas envolvidas também aceitarem.</p>
+      <sc-for list="{{pv.opcoes}}" as="po" hint-placeholder-count="3">
+        <button type="button" class="aceite" aria-pressed="{{po.on}}" onClick="{{po.pick}}"><span class="aceite-box">{{po.marca}}</span><span class="pv-l"><b>{{po.t}}</b><span class="nota">{{po.s}}</span></span></button>
+      </sc-for>
+      <dl class="fatos">
+        <sc-for list="{{pv.quem}}" as="pq" hint-placeholder-count="3"><div><dt>{{pq.k}}</dt><dd>{{pq.v}}</dd></div></sc-for>
+      </dl>
+    </sc-if>
   </div>
 
   <sc-if value="{{temAviso}}" hint-placeholder-val="{{ false }}">
@@ -718,7 +881,7 @@ button { font-family: inherit; color: #1C1A16; }
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"aba":{"editor":"enum","options":["escola","estante","agenda"],"default":"escola","section":"Protótipo"},"plano":{"editor":"enum","options":["gratis","socio","barback"],"default":"gratis","section":"Protótipo"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"aba":{"editor":"enum","options":["escola","estante","cidade"],"default":"escola","section":"Protótipo"},"cidade":{"editor":"enum","options":["aconteceu","agenda"],"default":"aconteceu","section":"Protótipo"},"plano":{"editor":"enum","options":["gratis","socio","barback"],"default":"gratis","section":"Protótipo"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   componentDidMount() {
     this._chave = this._chaveTela();
@@ -727,7 +890,7 @@ class Component extends DCLogic {
   _chaveTela() {
     const st = this.state || {};
     const p = this.props || {};
-    return [st.tela || 'principal', st.aba || p.aba || 'escola', st.tecSel || '', st.turmaSel || '', st.arqSel || '', st.matSel || ''].join('|');
+    return [st.tela || 'principal', st.aba || p.aba || 'escola', st.cidVer || '', st.tecSel || '', st.turmaSel || '', st.arqSel || '', st.matSel || ''].join('|');
   }
 
   componentDidUpdate() {
@@ -768,12 +931,13 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.props || {};
     const s = Object.assign({
-      aba: p.aba || 'escola', tela: 'principal', pilha: [], filtro: 'tudo', filtroAg: 'tudo',
+      aba: p.aba === 'agenda' ? 'cidade' : (p.aba || 'escola'), cidVer: p.cidade || (p.aba === 'agenda' ? 'agenda' : 'aconteceu'), filtroCid: 'tudo', tela: 'principal', pilha: [], filtro: 'tudo', filtroAg: 'tudo',
       tecSel: 'gelo', passo: 0, arqSel: 'hanky', turmaSel: 'gelo', matSel: 'mgelo',
       plano: p.plano || 'gratis', escolha: 'socio', ciclo: 'mensal', aceito: false, cancelado: false, confirmando: false, pedidoCasa: false,
       turmas: {}, aulas: {}, gelo: 'cubos', tempo: 30, opcao: '7', assin: [],
       guardados: {}, critica: 'aberta', critFicha: 'negroni', foto: false, aoVivo: false,
-      ligadas: {}, registros: { hanky: { feito: '12/11/2026', conf: ['Elena Quintana'] } }, salvos: { brasa: true }, aviso: ''
+      ligadas: {}, registros: { hanky: { feito: '12/11/2026', conf: ['Elena Quintana'] } }, salvos: { brasa: true }, aviso: '',
+      cheers: {}, postsMeus: [], denunciados: {}, mostrar: { carimbos: false, brindes: false, turmas: false }, shSel: 'lara', shFmt: 'story', denSel: 'lara', denMotivo: ''
     }, this.state || {});
     const set = (o) => this.setState(o);
     const socio = s.plano === 'socio' || s.plano === 'barback';
@@ -1082,6 +1246,183 @@ class Component extends DCLogic {
       };
     });
 
+    // Cidade: o que aconteceu na cidade e entre quem brindou com você, mais a agenda
+    const mostrar = s.mostrar;
+    const feedBase = [
+      { id: 'lara', tipo: 'post', quem: 'Lara Gil', onde: 'head bartender · Taberna Lume, Valência', quando: 'hoje, 16:10', rot: 'Post',
+        selo: 'brindou com você hoje, na Taberna Lume', casa: 'Taberna Lume', link: 'dropp.me/lara',
+        tx: 'Cordial de maracujá clarificado com ágar para a carta de inverno: de 1 L de suco saíram 820 ml limpos. A ficha pessoal está no meu Passaporte.',
+        foto: 'foto: o cordial clarificado na bancada' },
+      { id: 'elena', tipo: 'prova', quem: 'Elena Quintana', onde: 'bartender · Valência', quando: 'hoje, 11:30', rot: 'Carimbo assinado',
+        c: { tipo: 'Jornada', tit: 'Terraza Turia', linha: 'Valência · 18/11/2026' }, casa: 'Terraza Turia', link: 'dropp.me/elena',
+        tx: 'Extra no evento de highballs da Terraza Turia. A casa assinou o carimbo depois do turno.',
+        notaPriv: 'Aparece porque Elena e a Terraza Turia aceitaram mostrar na Cidade.' },
+      { id: 'celler', tipo: 'casa', quem: 'Celler Ruzafa', onde: 'Ruzafa, Valência', quando: 'hoje, 10:05', rot: 'Vaga de extra',
+        tit: 'Jantar de gala, 120 pessoas', casa: 'Celler Ruzafa', link: 'dropp.me/celler-ruzafa',
+        tx: 'Sexta 27/11, 19:00 a 01:00 · €20 por hora · contrato da casa. A casa escolhe pelo Passaporte.', acaoRot: 'Ver no Turno', acao: 'turno' },
+      { id: 'vermute', tipo: 'casa', quem: 'Bar Salitre', onde: 'Valência', quando: 'ontem, 19:40', rot: 'Evento da casa',
+        tit: 'Degustação de vermutes · ter 01/12, 18h', casa: 'Bar Salitre', link: 'dropp.me/bar-salitre',
+        tx: 'Três vermutes e o Negroni de cada um. 20 lugares, 6 guardados para sócios até domingo.', acaoRot: 'Ver na agenda', acao: 'agenda' },
+      { id: 'bancada', tipo: 'escola', quem: 'Escola DROPP', onde: 'Valência', quando: 'ontem, 12:00', rot: 'Turma aberta · grátis',
+        tit: 'ESC-03 Bancada pronta: mise en place · 07/12', casa: 'Escola DROPP', link: 'dropp.me/escola',
+        tx: 'Curso básico com Pablo Ferrer, aberto a quem tem conta. A prática é no seu bar, com duas assinaturas.', acaoRot: 'Ver a turma', acao: 'turma' },
+      { id: 'tomas', tipo: 'post', quem: 'Tomás Vidal', onde: 'head bartender · Casa Ostra, Lisboa', quando: 'ontem, 23:15', rot: 'Post',
+        selo: 'brindou com você em 21/09, em Lisboa', casa: 'Casa Ostra', link: 'dropp.me/tomas',
+        tx: 'Carta de inverno da Casa Ostra fechada. Em 14/12 o Bar Salitre vem de Valência fazer guest shift aqui.' },
+      { id: 'teo-lara', tipo: 'prova', meu: true, privKey: 'brindes', quem: 'Você e Lara Gil', onde: 'Taberna Lume, Valência', quando: 'hoje, 01:10', rot: 'Seu brinde',
+        c: { tipo: 'Brinde', tit: 'Lara G.', linha: 'VLC · 20/11/2026' }, casa: 'Taberna Lume', link: 'dropp.me/teo',
+        tx: 'Encontro na Taberna Lume. Os dois aproximaram os celulares e os dois passaportes registraram o brinde.',
+        notaPriv: 'Aparece porque você e a Lara ligaram os brindes na Cidade.' },
+      { id: 'teo-brasa', tipo: 'prova', meu: true, privKey: 'carimbos', quem: 'Você', onde: 'Teo Aranda · Bar Salitre', quando: '14/11', rot: 'Seu carimbo',
+        c: { tipo: 'Jornada', tit: 'Bar Brasa', linha: 'Madri · 14/11/2026' }, casa: 'Bar Brasa', link: 'dropp.me/teo',
+        tx: 'Guest shift no Bar Brasa, em Madri. Assinado por Lucía Ferrer, head bartender anfitriã.',
+        notaPriv: 'Aparece porque você e o Bar Brasa ligaram os carimbos na Cidade.' },
+      { id: 'teo-gelo', tipo: 'escola', meu: true, privKey: 'turmas', soNaTurma: 'gelo', quem: 'Você', onde: 'Teo Aranda · Bar Salitre', quando: 'agora', rot: 'Sua turma',
+        tit: 'Entrou em ESC-07 Gelo claro na prática', casa: 'Escola DROPP', link: 'dropp.me/teo',
+        tx: 'Prática avaliada em 08/12, no Bar Salitre. A Cidade mostra que você entrou, nunca a nota de uma prática.' }
+    ];
+    const meus = (s.postsMeus || []).map((pm, i) => ({
+      id: 'meu' + i, tipo: 'post', meu: true, quem: 'Você', onde: 'Teo Aranda · Bar Salitre', quando: 'agora', rot: 'Seu post',
+      tx: pm.tx, foto: pm.foto ? 'foto: o lote LIM-022 na bancada' : '', casa: 'Bar Salitre', link: 'dropp.me/teo',
+      notaPriv: 'Só você vê quem deu Cheers. Ninguém ainda.'
+    }));
+    const todosFeed = meus.concat(feedBase).filter((it) => (!it.privKey || mostrar[it.privKey]) && (!it.soNaTurma || naTurma(it.soNaTurma)));
+    const doFiltro = (it, f) => f === 'tudo' || (f === 'provas' ? it.tipo === 'prova' : f === 'casas' ? (it.tipo === 'casa' || it.tipo === 'escola') : it.tipo === 'post');
+    const motivosDen = [
+      { id: 'receita', t: 'Receita de uma casa publicada sem a autorização dela' },
+      { id: 'marca', t: 'Promoção de bebida ou marca sem "Pago por"' },
+      { id: 'ataque', t: 'Ataque, assédio ou exposição de alguém' },
+      { id: 'falso', t: 'Informação falsa sobre uma pessoa ou uma casa' },
+      { id: 'outro', t: 'Outro motivo' }
+    ];
+    const motivoT = (id) => { const tx = (motivosDen.find((m) => m.id === id) || { t: '' }).t; return tx.charAt(0).toLowerCase() + tx.slice(1); };
+    const acoesFeed = {
+      agenda: () => set({ cidVer: 'agenda', filtroAg: 'casa', aviso: '' }),
+      turma: () => abrirTurma('bancada'),
+      turno: () => set({ aviso: 'No app, abre Turno › Vagas, onde você se candidata com o Passaporte. O Turno é outro protótipo.' })
+    };
+    const cidItens = todosFeed.filter((it) => doFiltro(it, s.filtroCid)).map((it) => {
+      const den = s.denunciados[it.id];
+      const outroPost = !it.meu && it.tipo !== 'escola';
+      const cheersOn = !!s.cheers[it.id];
+      return {
+        oculto: !!den, visivel: !den,
+        ocultoTxt: den ? 'Você denunciou este conteúdo de ' + it.quem + ' (' + motivoT(den) + '). Ele some para você até a equipe da DROPP decidir.' : '',
+        desfazer: () => { const dn = Object.assign({}, s.denunciados); delete dn[it.id]; set({ denunciados: dn, aviso: 'Denúncia desfeita.' }); },
+        rot: it.rot, quando: it.quando, quem: it.quem, onde: it.onde,
+        temSelo: !!it.selo, selo: it.selo || '', seloCls: 'st falta solto',
+        temTit: !!it.tit, tit: it.tit || '',
+        temCarimbo: !!it.c, cTipo: it.c ? it.c.tipo : '', cTit: it.c ? it.c.tit : '', cLinha: it.c ? it.c.linha : '',
+        tx: it.tx,
+        temFoto: !!it.foto, fotoLeg: it.foto || '', fotoAlt: it.foto ? it.foto.replace('foto: ', 'Foto: ') : '',
+        temNotaPriv: !!it.notaPriv, notaPriv: it.notaPriv || '',
+        temCheers: !it.meu && (it.tipo === 'post' || it.tipo === 'prova'), cheersOn: cheersOn, cheersRot: cheersOn ? 'Você deu Cheers' : 'Cheers',
+        cheers: () => {
+          const ch = Object.assign({}, s.cheers); ch[it.id] = !cheersOn;
+          set({ cheers: ch, aviso: cheersOn ? '' : 'Cheers enviado. Só ' + it.quem + ' vê quem deu; não há contador público.' });
+        },
+        temAcao: !!it.acao, acaoRot: it.acaoRot || '', acao: it.acao ? acoesFeed[it.acao] : () => {},
+        compartilhar: () => ir('compartilhar', { shSel: it.id, shFmt: 'story' }),
+        podeDenunciar: outroPost, denunciar: () => ir('denunciar', { denSel: it.id, denMotivo: '' }),
+        podeApagar: it.tipo === 'post' && !!it.meu,
+        apagar: () => {
+          const i = Number(String(it.id).replace('meu', ''));
+          const pm = (s.postsMeus || []).filter((x, j) => j !== i);
+          set({ postsMeus: pm, aviso: 'Post apagado da Cidade.' });
+        }
+      };
+    });
+    const ligados = [{ k: 'carimbos', t: 'carimbos' }, { k: 'brindes', t: 'brindes' }, { k: 'turmas', t: 'turmas' }].filter((o) => mostrar[o.k]).map((o) => o.t);
+    const cid = {
+      vistas: [
+        { id: 'aconteceu', t: 'Aconteceu', s: todosFeed.length + ' na semana' },
+        { id: 'agenda', t: 'Agenda', s: eventosBase.length + ' datas' }
+      ].map((v) => ({ t: v.t, s: v.s, on: s.cidVer === v.id, pick: () => set({ cidVer: v.id, aviso: '' }) })),
+      filtros: [{ id: 'tudo', t: 'tudo' }, { id: 'provas', t: 'provas' }, { id: 'casas', t: 'casas e Escola' }, { id: 'posts', t: 'posts' }].map((f) => ({
+        t: f.t, n: todosFeed.filter((it) => doFiltro(it, f.id)).length, on: s.filtroCid === f.id, pick: () => set({ filtroCid: f.id, aviso: '' })
+      })),
+      itens: cidItens,
+      escrever: () => ir('escrever', { rasTexto: s.rasTexto === undefined ? 'Lote LIM-022 pronto: 3 L de cordial de limão para a sexta de 140 reservas.' : s.rasTexto, rasFoto: false }),
+      privacidade: () => ir('privacidade'),
+      rodape: ligados.length ? 'Você mostra na Cidade: ' + ligados.join(', ') + '. Mude em "O que vai para a Cidade".' : 'Seus carimbos, brindes e turmas ficam fora da Cidade até você ligar em "O que vai para a Cidade".'
+    };
+
+    const rasTexto = s.rasTexto === undefined ? '' : s.rasTexto;
+    const es2 = {
+      quemVe: 'Quem tem conta em Valência e quem brindou com você em pessoa em outra cidade: hoje, Tomás Vidal (Lisboa) e Inés Ruiz (Madri). Sem seguidores.',
+      texto: rasTexto, setTexto: (e) => set({ rasTexto: e.target.value.slice(0, 500) }),
+      conta: rasTexto.length + '/500',
+      rascunhoNota: 'O rascunho vem do lote que você fez hoje no Caderno. Mude o que quiser.',
+      foto: !!s.rasFoto, fotoMarca: s.rasFoto ? '✓' : '',
+      fotoTxt: s.rasFoto ? 'Foto anexada. No protótipo ela entra pronta; no app, abre a câmera.' : 'Adicionar uma foto do lote',
+      alternarFoto: () => set({ rasFoto: !s.rasFoto }),
+      regras: [
+        { t: 'A ficha da casa fica com a casa: receita da casa só com a autorização dela.' },
+        { t: 'Sem preço de bebida e sem promoção de marca. Marca só aparece com "Pago por".' },
+        { t: 'Foto de outra pessoa só com o ok dela.' },
+        { t: 'Denúncias são vistas pela equipe da DROPP em até 24 horas.' }
+      ],
+      bloqueado: !rasTexto.trim(),
+      publicar: () => {
+        if (!rasTexto.trim()) return;
+        const pm = [{ tx: rasTexto.trim(), foto: !!s.rasFoto }].concat(s.postsMeus || []);
+        voltarDe({ postsMeus: pm, rasTexto: '', rasFoto: false, cidVer: 'aconteceu', filtroCid: 'tudo', aviso: 'Publicado na Cidade. Para levar ao Instagram, toque em "Levar para o Instagram" no seu post.' });
+      }
+    };
+
+    const todosComMeus = meus.concat(feedBase);
+    const shIt = todosComMeus.find((it) => it.id === s.shSel) || feedBase[0];
+    const story = s.shFmt !== 'post';
+    const sh = {
+      formatos: [{ id: 'story', t: 'Story', s: '9:16' }, { id: 'post', t: 'Post', s: '4:5' }].map((f) => ({ t: f.t, s: f.s, on: (s.shFmt || 'story') === f.id, pick: () => set({ shFmt: f.id }) })),
+      cls: story ? 'story s916' : 'story s45',
+      casa: shIt.casa, quem: shIt.meu ? 'Teo Aranda · ' + shIt.rot.toLowerCase() : (shIt.tipo === 'casa' || shIt.tipo === 'escola') ? shIt.rot : shIt.quem + ' · ' + shIt.rot.toLowerCase(),
+      temCarimbo: !!shIt.c, cTipo: shIt.c ? shIt.c.tipo : '', cTit: shIt.c ? shIt.c.tit : '', cLinha: shIt.c ? shIt.c.linha : '',
+      tx: shIt.tit ? shIt.tit + '. ' + shIt.tx : shIt.tx,
+      temFoto: !!shIt.foto, fotoLeg: shIt.foto || '',
+      link: shIt.link,
+      credito: shIt.meu ? 'Sai com o seu nome e o seu link, ' + shIt.link + ': quem vir chega à prova no DROPP.'
+        : (shIt.tipo === 'casa' || shIt.tipo === 'escola') ? 'Sai com o nome e o link de ' + shIt.quem + ': quem vir chega ao evento no DROPP.'
+        : 'Sai com o nome e o link de ' + shIt.quem + '. No Instagram, marque a pessoa: o crédito é dela.',
+      abrir: () => set({ aviso: 'No app, o Instagram abre com o ' + (story ? 'story' : 'post') + ' pronto e o link ' + shIt.link + '. Nada sai sem você tocar em publicar.' }),
+      salvar: () => set({ aviso: 'No app, a imagem vai para a galeria do celular.' })
+    };
+
+    const dnIt = todosComMeus.find((it) => it.id === s.denSel) || feedBase[0];
+    const dn = {
+      sobre: dnIt.rot + ' de ' + dnIt.quem,
+      motivos: motivosDen.map((m) => ({ t: m.t, on: s.denMotivo === m.id, marca: s.denMotivo === m.id ? '✓' : '', pick: () => set({ denMotivo: m.id }) })),
+      passos: [
+        { t: 'O conteúdo some para você na hora.' },
+        { t: 'A equipe da DROPP decide em até 24 horas, pelas regras da Cidade.' },
+        { t: 'Se sair do ar, quem publicou recebe o motivo e pode contestar.' },
+        { t: 'Quem publicou não fica sabendo quem denunciou.' }
+      ],
+      bloqueado: !s.denMotivo,
+      mandar: () => {
+        if (!s.denMotivo) return;
+        const d = Object.assign({}, s.denunciados); d[dnIt.id] = s.denMotivo;
+        voltarDe({ denunciados: d, denMotivo: '', aviso: 'Denúncia recebida. No app, a equipe da DROPP decide em até 24 horas.' });
+      }
+    };
+
+    const opcoesPriv = [
+      { k: 'carimbos', t: 'Meus carimbos assinados', s: 'Entra só o que quem assinou também aceitar mostrar.' },
+      { k: 'brindes', t: 'Meus brindes', s: 'Um brinde é de duas pessoas: aparece só se as duas ligarem. A Lara já ligou.' },
+      { k: 'turmas', t: 'As turmas em que eu entro', s: 'Mostra que você entrou, nunca a nota de uma prática.' }
+    ];
+    const pv = {
+      opcoes: opcoesPriv.map((o) => ({
+        t: o.t, s: o.s, on: !!mostrar[o.k], marca: mostrar[o.k] ? '✓' : '',
+        pick: () => { const m = Object.assign({}, mostrar); m[o.k] = !m[o.k]; set({ mostrar: m, aviso: m[o.k] ? o.t + ': aparece na Cidade.' : o.t + ': fora da Cidade.' }); }
+      })),
+      quem: [
+        { k: 'Quem vê', v: 'Quem tem conta em Valência e quem brindou com você em pessoa, de qualquer cidade.' },
+        { k: 'Quem não vê', v: 'Ninguém mais. Não há seguidores nem busca por pessoas.' },
+        { k: 'Cheers', v: 'Só quem publicou vê quem deu. Não há contador público nem ranking.' }
+      ]
+    };
+
     // Técnica
     const t = tecnicas.find((x) => x.id === s.tecSel) || tecnicas[0];
     const passo = Math.max(0, Math.min(t.passos.length - 1, s.passo || 0));
@@ -1314,7 +1655,7 @@ class Component extends DCLogic {
       faltaTxt: (conf.length === 1 ? 'Falta um colega.' : 'Faltam dois colegas.') + ' No protótipo, a conferência chega na hora; no app, o colega confirma no celular dele.'
     };
 
-    const titulos = { tecnica: 'Técnica · ' + t.cod, turma: 'Turma · ' + tc.cod, aula: 'Aula 1 · ESC-07', material: 'Biblioteca', plano: 'Escola DROPP', assinatura: 'Minha assinatura', classico: 'Arquivo · ' + a.cod };
+    const titulos = { tecnica: 'Técnica · ' + t.cod, turma: 'Turma · ' + tc.cod, aula: 'Aula 1 · ESC-07', material: 'Biblioteca', plano: 'Escola DROPP', assinatura: 'Minha assinatura', classico: 'Arquivo · ' + a.cod, escrever: 'Escrever na Cidade', compartilhar: 'Pronto para o Instagram', denunciar: 'Denunciar', privacidade: 'O que vai para a Cidade' };
     const principal = s.tela === 'principal';
 
     return {
@@ -1322,7 +1663,7 @@ class Component extends DCLogic {
       mostrarVoltar: !principal,
       tituloTela: titulos[s.tela] || '',
       voltar: () => voltarDe(),
-      abas: [{ id: 'estante', t: 'Estante' }, { id: 'escola', t: 'Escola' }, { id: 'agenda', t: 'Agenda' }].map((ab) => ({ t: ab.t, on: s.aba === ab.id, pick: () => set({ aba: ab.id, aviso: '' }) })),
+      abas: [{ id: 'estante', t: 'Estante' }, { id: 'escola', t: 'Escola' }, { id: 'cidade', t: 'Cidade' }].map((ab) => ({ t: ab.t, on: s.aba === ab.id, pick: () => set({ aba: ab.id, aviso: '' }) })),
       corpoRef: this._refCorpo || (this._refCorpo = (el) => {
         if (this._corpo && this._ouvinte && this._corpo.removeEventListener) this._corpo.removeEventListener('scroll', this._ouvinte);
         this._corpo = el;
@@ -1334,7 +1675,13 @@ class Component extends DCLogic {
 
       tEscola: principal && s.aba === 'escola',
       tEstante: principal && s.aba === 'estante',
-      tAgenda: principal && s.aba === 'agenda',
+      tCidade: principal && s.aba === 'cidade',
+      tFeed: principal && s.aba === 'cidade' && s.cidVer !== 'agenda',
+      tAgenda: principal && s.aba === 'cidade' && s.cidVer === 'agenda',
+      tEscrever: s.tela === 'escrever',
+      tCompartilhar: s.tela === 'compartilhar',
+      tDenunciar: s.tela === 'denunciar',
+      tPrivacidade: s.tela === 'privacidade',
       tTurma: s.tela === 'turma',
       tAula: s.tela === 'aula',
       tMaterial: s.tela === 'material',
@@ -1350,6 +1697,11 @@ class Component extends DCLogic {
       itens: itens,
       filtrosAg: filtrosAg,
       eventos: eventos,
+      cid: cid,
+      es2: es2,
+      sh: sh,
+      dn: dn,
+      pv: pv,
       regua: regua,
       tec: tec,
       tu: tu,
