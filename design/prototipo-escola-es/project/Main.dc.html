@@ -548,8 +548,9 @@ button { font-family: inherit; color: #1C1A16; }
         </div>
         <div class="papel bloco">
           <span class="rot">Publicar en el Mundo</span>
-          <p class="nota">Al principio, DROPP invita a quien publica en el Mundo, mirando el Pasaporte y las fichas. Lo que publicas en la Ciudad sigue en la Ciudad.</p>
+          <p class="nota">{{mu.conviteNota}}</p>
           <button type="button" class="btn largo" disabled="{{mu.convitePedido}}" onClick="{{mu.pedirConvite}}">{{mu.conviteRot}}</button>
+          <sc-if value="{{mu.podeSimular}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn peq" onClick="{{mu.simular}}">{{mu.simularRot}}</button></sc-if>
         </div>
       </sc-if>
     </sc-if>
@@ -888,9 +889,16 @@ button { font-family: inherit; color: #1C1A16; }
 
     <sc-if value="{{tEscrever}}" hint-placeholder-val="{{ false }}">
       <div class="sec-cab">
-        <span class="rot">Va a Valencia y a quien brindó contigo</span>
+        <span class="rot">{{es2.rot}}</span>
         <p class="nota">{{es2.quemVe}}</p>
       </div>
+      <sc-if value="{{es2.temAlcance}}" hint-placeholder-val="{{ false }}">
+        <div class="seg-row dois">
+          <sc-for list="{{es2.alcances}}" as="al" hint-placeholder-count="2">
+            <button type="button" class="seg" aria-pressed="{{al.on}}" onClick="{{al.pick}}"><span class="seg-t">{{al.t}}</span><span class="seg-s">{{al.s}}</span></button>
+          </sc-for>
+        </div>
+      </sc-if>
       <div class="campo">
         <label class="rot" for="c-texto">Qué quieres contar</label>
         <textarea id="c-texto" class="area-txt" rows="5" value="{{es2.texto}}" onChange="{{es2.setTexto}}"></textarea>
@@ -906,7 +914,7 @@ button { font-family: inherit; color: #1C1A16; }
         </ul>
       </div>
       <div class="acoes">
-        <button type="button" class="btn cheio largo" disabled="{{es2.bloqueado}}" onClick="{{es2.publicar}}">Publicar en la Ciudad</button>
+        <button type="button" class="btn cheio largo" disabled="{{es2.bloqueado}}" onClick="{{es2.publicar}}">{{es2.publicarRot}}</button>
       </div>
     </sc-if>
 
@@ -1120,7 +1128,7 @@ class Component extends DCLogic {
       guardados: {}, critica: 'aberta', critFicha: 'negroni', foto: false, aoVivo: false,
       ligadas: {}, registros: { hanky: { feito: '12/11/2026', conf: ['Elena Quintana'] } }, salvos: { brasa: true }, aviso: '',
       cheers: {}, postsMeus: [], denunciados: {}, mostrar: { carimbos: false, brindes: false, turmas: false }, shSel: 'lara', shFmt: 'story', denSel: 'lara', denMotivo: '',
-      seguindo: { tomas: true }, listasSeg: {}, guardMundo: {}, canalSel: 'lucia', listaSel: 'brasa', conviteMundo: false, quatroEnviada: false
+      seguindo: { tomas: true }, listasSeg: {}, guardMundo: {}, canalSel: 'lucia', listaSel: 'brasa', conviteMundo: false, conviteAceito: false, rasAlcance: 'cidade', quatroEnviada: false
     }, this.state || {});
     const set = (o) => this.setState(o);
     const socio = s.plano === 'socio' || s.plano === 'barback';
@@ -1356,7 +1364,7 @@ class Component extends DCLogic {
       fichas: fichasCrit.map((f) => ({ t: f.t, on: f.id === fichaAtual.id, pick: () => set({ critFicha: f.id }) })),
       foto: !!s.foto, fotoMarca: s.foto ? '✓' : '', semFoto: !s.foto,
       fotoTxt: s.foto ? 'Foto del ' + fichaAtual.t + ' adjunta.' : 'Adjuntar la foto del cóctel',
-      anexar: () => set({ foto: !s.foto, aviso: s.foto ? '' : 'En el prototipo, la foto entra hecha; en la app, se abre la cámara.' }),
+      anexar: () => set({ foto: !s.foto, aviso: s.foto ? '' : 'En el prototipo, la foto entra hecha; en la app, la haces al momento o la eliges de la galería.' }),
       enviar: () => { if (!s.foto) return; set({ critica: 'enviada', aviso: 'En la app, la ficha del ' + fichaAtual.t + ' va con la foto a Irene Soler, que responde por escrito antes del 25/11.' }); },
       enviadaTxt: 'Enviado el 20/11: ' + fichaAtual.t + '. Irene Soler responde por escrito antes del 25/11.',
       exRot: 'Ejemplo · una crítica de octubre, sobre un Penicillin',
@@ -1465,9 +1473,9 @@ class Component extends DCLogic {
         tx: 'Práctica evaluada el 08/12, en el Bar Salitre. La Ciudad muestra que te apuntaste, nunca la nota de una práctica.' }
     ];
     const meus = (s.postsMeus || []).map((pm, i) => ({
-      id: 'meu' + i, tipo: 'post', meu: true, quem: 'Tú', onde: 'Teo Aranda · Bar Salitre', quando: 'ahora', rot: 'Tu post',
+      id: 'meu' + i, tipo: 'post', meu: true, quem: 'Tú', onde: 'Teo Aranda · Bar Salitre', quando: 'ahora', rot: pm.mundo ? 'Tu post · Ciudad y Mundo' : 'Tu post',
       tx: pm.tx, foto: pm.foto ? 'foto: el lote LIM-022 en la estación' : '', casa: 'Bar Salitre', link: 'dropp.me/teo',
-      notaPriv: 'Solo tú ves quién dio Cheers. Nadie todavía.'
+      notaPriv: (pm.mundo ? 'También en el Mundo, para los socios de cualquier ciudad. ' : '') + 'Solo tú ves quién dio Cheers. Nadie todavía.'
     }));
     const todosFeed = meus.concat(feedBase).filter((it) => (!it.privKey || mostrar[it.privKey]) && (!it.soNaTurma || naTurma(it.soNaTurma)));
     const doFiltro = (it, f) => f === 'tudo' || (f === 'provas' ? it.tipo === 'prova' : f === 'casas' ? (it.tipo === 'casa' || it.tipo === 'escola') : it.tipo === 'post');
@@ -1532,13 +1540,18 @@ class Component extends DCLogic {
     };
 
     const rasTexto = s.rasTexto === undefined ? '' : s.rasTexto;
+    const mundoNoPost = !!s.conviteAceito && s.rasAlcance === 'mundo';
     const es2 = {
-      quemVe: 'Quien tiene cuenta en Valencia y quien brindó contigo en persona en otra ciudad: hoy, Tomás Vidal (Lisboa) e Inés Ruiz (Madrid). Sin seguidores.',
+      rot: mundoNoPost ? 'Va a Valencia, a quien brindó contigo y al Mundo' : 'Va a Valencia y a quien brindó contigo',
+      quemVe: mundoNoPost ? 'En la Ciudad, quien tiene cuenta en Valencia y quien brindó contigo. En el Mundo, los socios de cualquier ciudad. Nadie ve números.' : 'Quien tiene cuenta en Valencia y quien brindó contigo en persona en otra ciudad: hoy, Tomás Vidal (Lisboa) e Inés Ruiz (Madrid). Sin seguidores.',
+      temAlcance: !!s.conviteAceito,
+      publicarRot: mundoNoPost ? 'Publicar en la Ciudad y en el Mundo' : 'Publicar en la Ciudad',
+      alcances: [{ id: 'cidade', t: 'Ciudad', s: 'Valencia y brindis' }, { id: 'mundo', t: 'Ciudad y Mundo', s: 'y socios de todas partes' }].map((a) => ({ t: a.t, s: a.s, on: (mundoNoPost ? 'mundo' : 'cidade') === a.id, pick: () => set({ rasAlcance: a.id }) })),
       texto: rasTexto, setTexto: (e) => set({ rasTexto: e.target.value.slice(0, 500) }),
       conta: rasTexto.length + '/500',
       rascunhoNota: 'El borrador sale del lote que hiciste hoy en el Cuaderno. Cambia lo que quieras.',
       foto: !!s.rasFoto, fotoMarca: s.rasFoto ? '✓' : '',
-      fotoTxt: s.rasFoto ? 'Foto adjunta. En el prototipo entra ya hecha; en la app, abre la cámara.' : 'Añadir una foto del lote',
+      fotoTxt: s.rasFoto ? 'Foto adjunta. En el prototipo entra ya hecha; en la app, la haces al momento o la eliges de la galería.' : 'Añadir una foto del lote: cámara o galería',
       alternarFoto: () => set({ rasFoto: !s.rasFoto }),
       regras: [
         { t: 'La ficha de la casa se queda en la casa: su receta, solo con su permiso.' },
@@ -1549,8 +1562,8 @@ class Component extends DCLogic {
       bloqueado: !rasTexto.trim(),
       publicar: () => {
         if (!rasTexto.trim()) return;
-        const pm = [{ tx: rasTexto.trim(), foto: !!s.rasFoto }].concat(s.postsMeus || []);
-        voltarDe({ postsMeus: pm, rasTexto: '', rasFoto: false, cidVer: 'aconteceu', filtroCid: 'tudo', aviso: 'Publicado en la Ciudad. Para llevarlo a Instagram, toca "Llevar a Instagram" en tu post.' });
+        const pm = [{ tx: rasTexto.trim(), foto: !!s.rasFoto, mundo: mundoNoPost }].concat(s.postsMeus || []);
+        voltarDe({ postsMeus: pm, rasTexto: '', rasFoto: false, rasAlcance: 'cidade', cidVer: 'aconteceu', filtroCid: 'tudo', aviso: (mundoNoPost ? 'Publicado en la Ciudad y en el Mundo.' : 'Publicado en la Ciudad.') + ' Para llevarlo a Instagram, toca "Llevar a Instagram" en tu post.' });
       }
     };
 
@@ -1701,8 +1714,12 @@ class Component extends DCLogic {
       }),
       quatro: () => ir('quatro'),
       pedirConvite: () => set({ conviteMundo: true, aviso: 'Solicitud enviada. En la app, DROPP mira tu Pasaporte y tus fichas y responde en una semana como máximo.' }),
-      convitePedido: !!s.conviteMundo,
-      conviteRot: s.conviteMundo ? 'Invitación pedida' : 'Pedir la invitación'
+      convitePedido: !!s.conviteMundo || !!s.conviteAceito,
+      conviteRot: s.conviteAceito ? 'Invitación aceptada' : s.conviteMundo ? 'Invitación pedida' : 'Pedir la invitación',
+      conviteNota: s.conviteAceito ? 'Invitación aceptada. Al escribir en la Ciudad, eliges entre Ciudad y Ciudad y Mundo; por defecto sigue siendo la Ciudad.' : 'Al principio, DROPP invita a quien publica en el Mundo, mirando el Pasaporte y las fichas. Lo que publicas en la Ciudad sigue en la Ciudad.',
+      podeSimular: !!s.conviteMundo && !s.conviteAceito,
+      simularRot: 'Ver cómo queda con la invitación aceptada',
+      simular: () => set({ conviteAceito: true, aviso: 'En el prototipo, la invitación se acepta al momento; en la app, DROPP responde en una semana como máximo.' })
     };
 
     const cd = {
