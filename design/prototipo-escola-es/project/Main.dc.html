@@ -397,7 +397,7 @@ button { font-family: inherit; color: #1C1A16; }
     </sc-if>
 
     <sc-if value="{{tCidade}}" hint-placeholder-val="{{ false }}">
-      <div class="seg-row dois">
+      <div class="seg-row">
         <sc-for list="{{cid.vistas}}" as="cv" hint-placeholder-count="2">
           <button type="button" class="seg" aria-pressed="{{cv.on}}" onClick="{{cv.pick}}"><span class="seg-t">{{cv.t}}</span><span class="seg-s">{{cv.s}}</span></button>
         </sc-for>
@@ -412,6 +412,18 @@ button { font-family: inherit; color: #1C1A16; }
         <button type="button" class="btn cheio peq" onClick="{{cid.escrever}}">+ Escribir en la Ciudad</button>
         <button type="button" class="btn peq" onClick="{{cid.privacidade}}">Qué va a la Ciudad</button>
       </div>
+      <div class="sec-cab">
+        <p class="titulo-bloco">Descubrimientos en la ciudad</p>
+        <p class="nota">{{cd.descNota}}</p>
+      </div>
+      <sc-for list="{{cd.descobertas}}" as="dd" hint-placeholder-count="2">
+        <div class="papel fd">
+          <span class="rot">{{dd.rot}}</span>
+          <div class="fd-quem"><span class="fd-nome">{{dd.tit}}</span><span class="fd-onde">{{dd.quem}}</span></div>
+          <p class="porque"><span class="seta">→</span><span>{{dd.porque}}</span></p>
+          <div class="fd-acoes"><button type="button" class="btn peq" aria-pressed="{{dd.on}}" onClick="{{dd.acao}}">{{dd.acaoRot}}</button></div>
+        </div>
+      </sc-for>
       <div class="tipos">
         <sc-for list="{{cid.filtros}}" as="cf" hint-placeholder-count="4">
           <button type="button" class="tipo-chip" aria-pressed="{{cf.on}}" onClick="{{cf.pick}}"><span class="tipo-n">({{cf.n}})</span>{{cf.t}}</button>
@@ -441,7 +453,105 @@ button { font-family: inherit; color: #1C1A16; }
           </div>
         </sc-if>
       </sc-for>
+      <div class="sec-cab">
+        <p class="titulo-bloco">Listas de la ciudad</p>
+        <p class="nota">Seguir una lista la guarda en tu Estante.</p>
+      </div>
+      <sc-for list="{{cd.listas}}" as="lc" hint-placeholder-count="3">
+        <div class="papel fd">
+          <span class="rot">{{lc.rot}}</span>
+          <div class="fd-quem"><span class="fd-nome">{{lc.nome}}</span><span class="fd-onde">{{lc.quem}}</span></div>
+          <sc-if value="{{lc.temPago}}" hint-placeholder-val="{{ false }}"><span class="st meio solto">{{lc.pagoT}}</span></sc-if>
+          <div class="fd-acoes">
+            <button type="button" class="btn peq" aria-pressed="{{lc.seguindo}}" onClick="{{lc.seguir}}">{{lc.seguirRot}}</button>
+            <button type="button" class="btn peq" onClick="{{lc.abrir}}">Abrir</button>
+          </div>
+        </div>
+      </sc-for>
+      <div class="papel corte bloco">
+        <span class="rot">{{cd.mundoRot}}</span>
+        <p class="nota">{{cd.mundoTxt}}</p>
+        <button type="button" class="btn largo" onClick="{{cd.irMundo}}">{{cd.irMundoRot}}</button>
+      </div>
       <p class="nota">{{cid.rodape}}</p>
+    </sc-if>
+    <sc-if value="{{tMundo}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{mu.trava}}" hint-placeholder-val="{{ true }}">
+        <div class="papel corte bloco">
+          <span class="rot">Para socios de la Escuela DROPP</span>
+          <p class="titulo-bloco">El mundo de la barra</p>
+          <p class="nota">Creadores invitados de otras ciudades, listas para seguir y descubrimientos según tu Pasaporte. En el plan gratis, la Ciudad sigue siendo tuya, con los descubrimientos y las listas de tu ciudad como muestra.</p>
+          <ul class="chk">
+            <sc-for list="{{mu.inclui}}" as="mi" hint-placeholder-count="4"><li><span>→</span><span>{{mi.t}}</span></li></sc-for>
+          </ul>
+          <button type="button" class="btn cheio largo" onClick="{{mu.serSocio}}">Hazte socio</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{mu.aberto}}" hint-placeholder-val="{{ false }}">
+        <div class="sec-cab">
+          <p class="titulo-bloco">Descubrimientos de la semana</p>
+          <p class="nota">Tres sugerencias según tu Pasaporte, siempre un paso al lado de lo que ya haces.</p>
+        </div>
+        <sc-for list="{{mu.descobertas}}" as="dc" hint-placeholder-count="3">
+          <div class="papel fd">
+            <span class="rot">{{dc.rot}}</span>
+            <div class="fd-quem"><span class="fd-nome">{{dc.tit}}</span><span class="fd-onde">{{dc.quem}}</span></div>
+            <p class="porque"><span class="seta">→</span><span>{{dc.porque}}</span></p>
+            <div class="fd-acoes"><button type="button" class="btn peq" aria-pressed="{{dc.on}}" onClick="{{dc.acao}}">{{dc.acaoRot}}</button></div>
+          </div>
+        </sc-for>
+        <div class="sec-cab">
+          <p class="titulo-bloco">Radar</p>
+          <p class="nota">{{mu.radarNota}}</p>
+        </div>
+        <sc-for list="{{mu.radar}}" as="rd" hint-placeholder-count="2">
+          <div class="papel fd">
+            <div class="fd-cab"><span class="fd-nome">{{rd.quem}}</span><span class="fd-quando">{{rd.quando}}</span></div>
+            <p class="fd-tx">{{rd.tx}}</p>
+            <div class="fd-acoes"><button type="button" class="btn peq" onClick="{{rd.abrir}}">Abrir la lista</button></div>
+          </div>
+        </sc-for>
+        <div class="sec-cab">
+          <p class="titulo-bloco">Listas para seguir</p>
+          <p class="nota">Seguir una lista la guarda en tu Estante. Cuando el autor cambia algo, el Radar te avisa.</p>
+        </div>
+        <sc-for list="{{mu.listas}}" as="ls" hint-placeholder-count="4">
+          <div class="papel fd">
+            <span class="rot">{{ls.rot}}</span>
+            <div class="fd-quem"><span class="fd-nome">{{ls.nome}}</span><span class="fd-onde">{{ls.quem}}</span></div>
+            <sc-if value="{{ls.temPago}}" hint-placeholder-val="{{ false }}"><span class="st meio solto">{{ls.pagoT}}</span></sc-if>
+            <div class="fd-acoes">
+              <button type="button" class="btn peq" aria-pressed="{{ls.seguindo}}" onClick="{{ls.seguir}}">{{ls.seguirRot}}</button>
+              <button type="button" class="btn peq" onClick="{{ls.abrir}}">Abrir</button>
+            </div>
+          </div>
+        </sc-for>
+        <div class="sec-cab">
+          <p class="titulo-bloco">Creadores</p>
+          <p class="nota">Al principio, solo publican en el Mundo creadores invitados. Nadie ve cuántas personas siguen a quién.</p>
+        </div>
+        <sc-for list="{{mu.criadores}}" as="cz" hint-placeholder-count="4">
+          <div class="papel fd">
+            <div class="fd-quem"><span class="fd-nome">{{cz.nome}}</span><span class="fd-onde">{{cz.onde}}</span></div>
+            <span class="st falta solto">{{cz.oficio}}</span>
+            <div class="fd-acoes">
+              <button type="button" class="btn peq" aria-pressed="{{cz.seguindo}}" onClick="{{cz.seguir}}">{{cz.seguirRot}}</button>
+              <button type="button" class="btn peq" onClick="{{cz.canal}}">Ver el canal</button>
+            </div>
+          </div>
+        </sc-for>
+        <div class="papel corte bloco">
+          <span class="rot">Carta a cuatro manos</span>
+          <p class="sec-tit">Guest shift del 26/11 con Lucía Ferrer</p>
+          <p class="nota">La base de datos cruza tus fichas con las de quien viene a tu bar y propone la carta de la noche.</p>
+          <button type="button" class="btn cheio largo" onClick="{{mu.quatro}}">Armar la carta</button>
+        </div>
+        <div class="papel bloco">
+          <span class="rot">Publicar en el Mundo</span>
+          <p class="nota">Al principio, DROPP invita a quien publica en el Mundo, mirando el Pasaporte y las fichas. Lo que publicas en la Ciudad sigue en la Ciudad.</p>
+          <button type="button" class="btn largo" disabled="{{mu.convitePedido}}" onClick="{{mu.pedirConvite}}">{{mu.conviteRot}}</button>
+        </div>
+      </sc-if>
     </sc-if>
     <sc-if value="{{tAgenda}}" hint-placeholder-val="{{ false }}">
       <div class="sec-cab">
@@ -852,6 +962,78 @@ button { font-family: inherit; color: #1C1A16; }
         <sc-for list="{{pv.quem}}" as="pq" hint-placeholder-count="3"><div><dt>{{pq.k}}</dt><dd>{{pq.v}}</dd></div></sc-for>
       </dl>
     </sc-if>
+
+    <sc-if value="{{tCanal}}" hint-placeholder-val="{{ false }}">
+      <div class="sec-cab">
+        <span class="rot">{{ca.rot}}</span>
+        <p class="titulo-grande">{{ca.nome}}</p>
+        <span class="fd-onde">{{ca.onde}}</span>
+      </div>
+      <div class="cid-botoes">
+        <button type="button" class="btn peq" aria-pressed="{{ca.seguindo}}" onClick="{{ca.seguir}}">{{ca.seguirRot}}</button>
+        <sc-if value="{{ca.temQuatro}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn peq" onClick="{{ca.quatro}}">Carta a cuatro manos</button></sc-if>
+      </div>
+      <p class="nota">{{ca.privNota}}</p>
+      <span class="rot">Fichas firmadas</span>
+      <sc-for list="{{ca.fichas}}" as="kf" hint-placeholder-count="2">
+        <div class="papel fd">
+          <div class="fd-quem"><span class="fd-nome">{{kf.nome}}</span><span class="fd-onde">{{kf.linha}}</span></div>
+          <p class="fd-tx">{{kf.tx}}</p>
+          <div class="fd-acoes"><button type="button" class="btn peq" aria-pressed="{{kf.on}}" onClick="{{kf.guardar}}">{{kf.guardarRot}}</button></div>
+        </div>
+      </sc-for>
+      <span class="rot">Listas</span>
+      <sc-for list="{{ca.listas}}" as="kl" hint-placeholder-count="1">
+        <button type="button" class="papel item" onClick="{{kl.abrir}}"><span class="mat-nome">{{kl.nome}}</span><span class="item-linha">{{kl.linha}}</span></button>
+      </sc-for>
+      <sc-if value="{{ca.temAgenda}}" hint-placeholder-val="{{ false }}">
+        <span class="rot">Agenda</span>
+        <p class="porque"><span class="seta">→</span><span>{{ca.agenda}}</span></p>
+      </sc-if>
+      <p class="nota">Las fichas firmadas muestran la autoría y la receta personal de quien la creó. La ficha de la casa se queda en la casa.</p>
+    </sc-if>
+
+    <sc-if value="{{tLista}}" hint-placeholder-val="{{ false }}">
+      <div class="sec-cab">
+        <span class="rot">{{lt.rot}}</span>
+        <p class="titulo-grande">{{lt.nome}}</p>
+        <span class="fd-onde">{{lt.quem}}</span>
+      </div>
+      <sc-if value="{{lt.temPago}}" hint-placeholder-val="{{ false }}"><span class="st meio solto">{{lt.pagoT}}</span></sc-if>
+      <p class="porque"><span class="seta">→</span><span>{{lt.porque}}</span></p>
+      <ol class="chk">
+        <sc-for list="{{lt.itens}}" as="lx" hint-placeholder-count="4"><li><span class="mono">{{lx.n}}</span><span><b>{{lx.t}}</b> · {{lx.s}}</span></li></sc-for>
+      </ol>
+      <div class="acoes">
+        <button type="button" class="btn cheio largo" onClick="{{lt.seguir}}">{{lt.seguirRot}}</button>
+        <sc-if value="{{lt.temCanal}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn largo" onClick="{{lt.verCanal}}">{{lt.verCanalRot}}</button></sc-if>
+      </div>
+      <p class="nota">{{lt.nota}}</p>
+    </sc-if>
+
+    <sc-if value="{{tQuatro}}" hint-placeholder-val="{{ false }}">
+      <div class="sec-cab">
+        <span class="rot">Guest shift · jue 26/11, 21h · Bar Salitre</span>
+        <p class="titulo-bloco">Tú y Lucía Ferrer</p>
+        <p class="nota">{{qm.nota}}</p>
+      </div>
+      <sc-for list="{{qm.drinks}}" as="qd" hint-placeholder-count="6">
+        <div class="papel fd">
+          <span class="rot">{{qd.autor}}</span>
+          <div class="fd-quem"><span class="fd-nome">{{qd.nome}}</span><span class="fd-onde">{{qd.linha}}</span></div>
+        </div>
+      </sc-for>
+      <div class="papel bloco">
+        <span class="rot">Por qué esta carta</span>
+        <ul class="chk regras-assin">
+          <sc-for list="{{qm.razoes}}" as="qr" hint-placeholder-count="4"><li><span>→</span><span>{{qr.t}}</span></li></sc-for>
+        </ul>
+      </div>
+      <div class="acoes">
+        <button type="button" class="btn cheio largo" disabled="{{qm.enviada}}" onClick="{{qm.mandar}}">{{qm.mandarRot}}</button>
+      </div>
+      <p class="nota">Nada entra en la carta sin el ok de los dos. En la app, las elaboraciones van a la lista de preparación del 26/11, en el Cuaderno.</p>
+    </sc-if>
   </div>
 
   <sc-if value="{{temAviso}}" hint-placeholder-val="{{ false }}">
@@ -881,7 +1063,7 @@ button { font-family: inherit; color: #1C1A16; }
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"aba":{"editor":"enum","options":["escola","estante","cidade"],"default":"escola","section":"Prototipo"},"cidade":{"editor":"enum","options":["aconteceu","agenda"],"default":"aconteceu","section":"Prototipo"},"plano":{"editor":"enum","options":["gratis","socio","barback"],"default":"gratis","section":"Prototipo"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"aba":{"editor":"enum","options":["escola","estante","cidade"],"default":"escola","section":"Prototipo"},"cidade":{"editor":"enum","options":["aconteceu","mundo","agenda"],"default":"aconteceu","section":"Prototipo"},"plano":{"editor":"enum","options":["gratis","socio","barback"],"default":"gratis","section":"Prototipo"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   componentDidMount() {
     this._chave = this._chaveTela();
@@ -937,7 +1119,8 @@ class Component extends DCLogic {
       turmas: {}, aulas: {}, gelo: 'cubos', tempo: 30, opcao: '7', assin: [],
       guardados: {}, critica: 'aberta', critFicha: 'negroni', foto: false, aoVivo: false,
       ligadas: {}, registros: { hanky: { feito: '12/11/2026', conf: ['Elena Quintana'] } }, salvos: { brasa: true }, aviso: '',
-      cheers: {}, postsMeus: [], denunciados: {}, mostrar: { carimbos: false, brindes: false, turmas: false }, shSel: 'lara', shFmt: 'story', denSel: 'lara', denMotivo: ''
+      cheers: {}, postsMeus: [], denunciados: {}, mostrar: { carimbos: false, brindes: false, turmas: false }, shSel: 'lara', shFmt: 'story', denSel: 'lara', denMotivo: '',
+      seguindo: { tomas: true }, listasSeg: {}, guardMundo: {}, canalSel: 'lucia', listaSel: 'brasa', conviteMundo: false, quatroEnviada: false
     }, this.state || {});
     const set = (o) => this.setState(o);
     const socio = s.plano === 'socio' || s.plano === 'barback';
@@ -1336,6 +1519,7 @@ class Component extends DCLogic {
     const cid = {
       vistas: [
         { id: 'aconteceu', t: 'Novedades', s: todosFeed.length + ' esta semana' },
+        { id: 'mundo', t: 'Mundo', s: socio ? '4 creadores' : 'para socios' },
         { id: 'agenda', t: 'Agenda', s: eventosBase.length + ' fechas' }
       ].map((v) => ({ t: v.t, s: v.s, on: s.cidVer === v.id, pick: () => set({ cidVer: v.id, aviso: '' }) })),
       filtros: [{ id: 'tudo', t: 'todo' }, { id: 'provas', t: 'pruebas' }, { id: 'casas', t: 'casas y Escuela' }, { id: 'posts', t: 'posts' }].map((f) => ({
@@ -1421,6 +1605,176 @@ class Component extends DCLogic {
         { k: 'Quién no', v: 'Nadie más. No hay seguidores ni búsqueda de personas.' },
         { k: 'Cheers', v: 'Solo quien publicó ve quién lo dio. No hay contador público ni ranking.' }
       ]
+    };
+
+    // Mundo: el feed global para socios (creadores invitados, listas, descubrimientos, radar, carta a cuatro manos)
+    const criadores = {
+      lucia: { nome: 'Lucía Ferrer', onde: 'head bartender · Bar Brasa, Madrid', oficio: 'Reserva en Clásicos', ela: 'Lucía', dela: 'suyas',
+        fichas: [
+          { id: 'milk', nome: 'Milk punch clarificado', linha: 'vaso bajo · hielo en bloque · clarificación con leche', tx: 'Ron, té negro y cítricos clarificados con leche. Pasa 24 horas en la nevera.' },
+          { id: 'figo', nome: 'Old fashioned de higo', linha: 'vaso bajo · hielo en bloque · piel de naranja', tx: 'Whisky de centeno con jarabe de higo asado y dos golpes de bitter.' },
+          { id: 'spritz', nome: 'Spritz sin alcohol de naranja amarga', linha: 'copa de vino · hielo en cubos · sin alcohol', tx: 'Cordial de naranja amarga, verjus y agua con gas.' }
+        ],
+        listas: ['brasa'], agenda: 'Guest shift en el Bar Salitre, Valencia · jue 26/11, 21h', quatro: true },
+      ines: { nome: 'Inés Ruiz', onde: 'bartender · Madrid', oficio: 'Infusión en Sin alcohol', ela: 'Inés', dela: 'suyas',
+        fichas: [
+          { id: 'cha', nome: 'Highball de té negro y manzana', linha: 'vaso alto · hielo en cubos · sin alcohol', tx: 'Té negro frío, zumo de manzana verde y ácido málico.' },
+          { id: 'verjus', nome: 'Spritz de verjus', linha: 'copa de vino · hielo en cubos · sin alcohol', tx: 'Verjus, jarabe de romero y agua con gas.' }
+        ],
+        listas: ['inverno0'], agenda: '' },
+      irene: { nome: 'Irene Soler', onde: 'instructora de la Escuela DROPP · Valencia', oficio: 'Solera en Hielo y dilución', ela: 'Irene', dela: 'suyas',
+        fichas: [
+          { id: 'diamante', nome: 'Hielo en diamante, cortado a mano', linha: 'técnica · cuchillo de sierra y mazo de goma', tx: 'Del bloque claro a 8 diamantes de 5 cm, en 12 minutos.' }
+        ],
+        listas: ['gelo'], agenda: 'Hielo claro en la práctica · práctica evaluada el 08/12, en el Bar Salitre' },
+      tomas: { nome: 'Tomás Vidal', onde: 'head bartender · Casa Ostra, Lisboa', oficio: 'Reserva en Hospitalidad', ela: 'Tomás', dela: 'suyas',
+        fichas: [
+          { id: 'ostra', nome: 'Martini de agua de mar', linha: 'copa coupe · sin hielo · aceituna', tx: 'Ginebra, vermut seco y tres gotas de agua de mar filtrada.' }
+        ],
+        listas: ['ostra'], agenda: 'Recibe al Bar Salitre en la Casa Ostra · lun 14/12, 20h' }
+    };
+    const listasMundo = {
+      brasa: { nome: 'Carta de invierno del Bar Brasa', autor: 'lucia', rot: '8 fichas', porque: 'La carta que Lucía lleva al guest shift del 26/11 en el Bar Salitre.',
+        itens: [{ t: 'Milk punch clarificado', s: 'ron · clarificado con leche' }, { t: 'Old fashioned de higo', s: 'whisky de centeno' }, { t: 'Spritz sin alcohol de naranja amarga', s: 'sin alcohol' }, { t: 'y 5 fichas más', s: 'se abre en la app' }] },
+      gelo: { nome: 'Hielo claro de principio a fin', autor: 'irene', rot: '4 técnicas y 1 curso', porque: 'Del bloque claro al hielo picado, en el orden en que se aprende.',
+        itens: [{ t: 'Hielo claro en bloque', s: 'técnica AT-022' }, { t: 'Hielo en diamante, cortado a mano', s: 'técnica' }, { t: 'Esfera direccional', s: 'técnica' }, { t: 'Hielo picado del bloque', s: 'técnica' }, { t: 'Hielo claro en la práctica', s: 'curso ESC-07' }] },
+      ostra: { nome: 'Carta de invierno de la Casa Ostra', autor: 'tomas', rot: '6 fichas', porque: 'La carta que recibe al Bar Salitre en Lisboa, el 14/12.',
+        itens: [{ t: 'Martini de agua de mar', s: 'ginebra' }, { t: 'y 5 fichas más', s: 'se abre en la app' }] },
+      inverno0: { nome: 'Sin alcohol de invierno', autor: 'ines', rot: '5 fichas', porque: 'Una ficha sin alcohol por semana, con el coste de cada una.',
+        itens: [{ t: 'Highball de té negro y manzana', s: 'sin alcohol' }, { t: 'Spritz de verjus', s: 'sin alcohol' }, { t: 'y 3 fichas más', s: 'se abre en la app' }] },
+      lume: { nome: 'Cordiales de invierno de la Taberna Lume', autor: '', autorT: 'Lara Gil · Taberna Lume', rot: '5 fichas', porque: 'Los cordiales personales de Lara para el invierno, con el rendimiento y la caducidad de cada lote.',
+        itens: [{ t: 'Cordial de maracuyá clarificado', s: 'agar · rinde 820 ml por litro' }, { t: 'Cordial de mandarina y tomillo', s: 'caduca en 10 días a 4 °C' }, { t: 'Jarabe de miel y jengibre', s: 'caduca en 14 días a 4 °C' }, { t: 'y 2 fichas más', s: 'se abre en la app' }] },
+      semalcool: { nome: 'Carta sin alcohol que vende', autor: '', autorT: 'Escuela DROPP', rot: '6 fichas y el curso ESC-11', pago: 'Aperitivos Ejemplo', porque: 'La lista del curso patrocinado, abierto a todos.',
+        itens: [{ t: 'Carta sin alcohol que vende', s: 'curso ESC-11 · 03/12' }, { t: 'y 6 fichas más', s: 'se abre en la app' }] }
+    };
+    const autorDe = (l) => l.autor ? criadores[l.autor].nome : l.autorT;
+    const seguindo = s.seguindo;
+    const abrirCanal = (id) => ir('canal', { canalSel: id });
+    const abrirLista = (id) => ir('lista', { listaSel: id });
+    const seguirCriador = (id) => { const sg = Object.assign({}, seguindo); sg[id] = !sg[id]; set({ seguindo: sg, aviso: sg[id] ? 'Sigues a ' + criadores[id].nome + '. Lo que publique aparece en tu Radar.' : 'Has dejado de seguir a ' + criadores[id].nome + '.' }); };
+    const seguirLista = (id) => { const ls = Object.assign({}, s.listasSeg); ls[id] = !ls[id]; set({ listasSeg: ls, aviso: ls[id] ? (socio ? 'En la app, la lista va a tu Estante. Cuando el autor cambie algo, el Radar te avisa.' : 'En la app, la lista va a tu Estante. Con el Socio, el Radar te avisa cuando el autor cambia algo.') : 'Lista quitada de tu Estante.' }); };
+    const guardarMundo = (id) => { const g = Object.assign({}, s.guardMundo); g[id] = !g[id]; set({ guardMundo: g, aviso: g[id] ? 'En la app, va a tu Estante.' : '' }); };
+    const radarBase = [
+      { de: 'tomas', quando: 'ayer', tx: 'Lista nueva: Carta de invierno de la Casa Ostra, con 6 fichas.', lista: 'ostra' },
+      { de: 'lucia', quando: 'hoy', tx: 'Ficha nueva: Old fashioned de higo, en la Carta de invierno del Bar Brasa.', lista: 'brasa' },
+      { de: 'ines', quando: 'martes', tx: 'Ficha nueva: Highball de té negro y manzana.', lista: 'inverno0' },
+      { de: 'irene', quando: 'miércoles', tx: 'Técnica nueva en la lista Hielo claro: esfera direccional.', lista: 'gelo' }
+    ];
+    const radar = radarBase.filter((r) => seguindo[r.de]).map((r) => ({ quem: criadores[r.de].nome, quando: r.quando, tx: r.tx, abrir: () => abrirLista(r.lista) }));
+    const mu = {
+      trava: !socio, aberto: socio,
+      inclui: [
+        { t: 'Canales de bartenders y casas de otras ciudades, para seguir' },
+        { t: 'Listas de fichas y técnicas hechas por quien trabaja en la barra' },
+        { t: 'Descubrimientos de la semana según tu Pasaporte y el Radar de quien sigues' },
+        { t: 'Carta a cuatro manos para guest shifts' }
+      ],
+      serSocio: () => abrirPlano('socio'),
+      descobertas: [
+        { id: 'milk', rot: 'Ficha · Bar Brasa, Madrid', tit: 'Milk punch clarificado', quem: 'de Lucía Ferrer', porque: 'Paso vecino: tú clarificas con agar (sello Escuela · Clarificación, julio). Aquí la clarificación es con leche.', tipo: 'guardar' },
+        { id: 'ostra', rot: 'Ficha · Casa Ostra, Lisboa', tit: 'Martini de agua de mar', quem: 'de Tomás Vidal', porque: 'Paso vecino de tu Martini de aceituna gordal: aquí la sal viene de tres gotas de agua de mar.', tipo: 'guardar' },
+        { id: 'ines', rot: 'Creadora · Madrid', tit: 'Inés Ruiz', quem: 'Infusión en Sin alcohol', porque: 'Sin alcohol es el oficio con menos sellos en tu Pasaporte. Ella publica una ficha sin alcohol por semana.', tipo: 'canal' }
+      ].map((d) => ({
+        rot: d.rot, tit: d.tit, quem: d.quem, porque: d.porque,
+        on: d.tipo === 'guardar' && !!s.guardMundo[d.id],
+        acaoRot: d.tipo === 'canal' ? 'Ver el canal' : (s.guardMundo[d.id] ? 'En tu Estante' : 'Guardar en la Estante'),
+        acao: () => (d.tipo === 'canal' ? abrirCanal(d.id) : guardarMundo(d.id))
+      })),
+      radar: radar,
+      temRadar: radar.length > 0, semRadar: radar.length === 0,
+      radarNota: radar.length === 1 ? 'Lo que publicó la persona que sigues.' : radar.length ? 'Lo que publicaron las ' + radar.length + ' personas que sigues.' : 'Sigue a alguien en Creadores para que el Radar se llene.',
+      listas: ['brasa', 'ostra', 'inverno0'].map((id) => {
+        const l = listasMundo[id];
+        return {
+          nome: l.nome, quem: 'de ' + autorDe(l), rot: l.rot, temPago: !!l.pago, pagoT: l.pago ? 'Pagado por ' + l.pago : '',
+          seguindo: !!s.listasSeg[id], seguirRot: s.listasSeg[id] ? 'Siguiendo' : 'Seguir la lista',
+          seguir: () => seguirLista(id), abrir: () => abrirLista(id)
+        };
+      }),
+      criadores: ['lucia', 'ines', 'irene', 'tomas'].map((id) => {
+        const c = criadores[id];
+        return {
+          nome: c.nome, onde: c.onde, oficio: c.oficio,
+          seguindo: !!seguindo[id], seguirRot: seguindo[id] ? 'Siguiendo' : 'Seguir',
+          seguir: () => seguirCriador(id), canal: () => abrirCanal(id)
+        };
+      }),
+      quatro: () => ir('quatro'),
+      pedirConvite: () => set({ conviteMundo: true, aviso: 'Solicitud enviada. En la app, DROPP mira tu Pasaporte y tus fichas y responde en una semana como máximo.' }),
+      convitePedido: !!s.conviteMundo,
+      conviteRot: s.conviteMundo ? 'Invitación pedida' : 'Pedir la invitación'
+    };
+
+    const cd = {
+      descNota: 'Dos sugerencias de tu ciudad según tu Pasaporte, siempre un paso al lado de lo que ya haces.',
+      descobertas: [
+        { id: 'diamante', rot: 'Técnica · Valencia', tit: 'Hielo en diamante, cortado a mano', quem: 'de Irene Soler', porque: 'Viene justo después del bloque claro: el siguiente paso en Hielo y dilución.' },
+        { id: 'shiso', rot: 'Ficha · Terraza Turia, Valencia', tit: 'Highball de shiso con hielo claro', quem: 'de Elena Quintana', porque: 'Une el bloque claro, que estás aprendiendo, con el servicio de highball, como hace la Terraza Turia.' }
+      ].map((d) => ({
+        rot: d.rot, tit: d.tit, quem: d.quem, porque: d.porque, on: !!s.guardMundo[d.id],
+        acaoRot: s.guardMundo[d.id] ? 'En tu Estante' : 'Guardar en la Estante', acao: () => guardarMundo(d.id)
+      })),
+      listas: ['gelo', 'lume', 'semalcool'].map((id) => {
+        const l = listasMundo[id];
+        return {
+          nome: l.nome, quem: 'de ' + autorDe(l), rot: l.rot, temPago: !!l.pago, pagoT: l.pago ? 'Pagado por ' + l.pago : '',
+          seguindo: !!s.listasSeg[id], seguirRot: s.listasSeg[id] ? 'Siguiendo' : 'Seguir la lista',
+          seguir: () => seguirLista(id), abrir: () => abrirLista(id)
+        };
+      }),
+      mundoRot: socio ? 'Mundo' : 'Mundo · para socios',
+      mundoTxt: socio ? 'Los descubrimientos y las listas de otras ciudades, los canales que sigues y el Radar están en el Mundo.' : 'Esto es una muestra. Con el Socio, el Mundo trae descubrimientos y listas de otras ciudades, canales para seguir, el Radar de quien sigues y la Carta a cuatro manos.',
+      irMundoRot: socio ? 'Abrir el Mundo' : 'Conocer el Mundo',
+      irMundo: () => set({ cidVer: 'mundo', aviso: '' })
+    };
+
+    const cSel = criadores[s.canalSel] || criadores.lucia;
+    const ca = {
+      rot: 'Canal · ' + cSel.oficio, nome: cSel.nome, onde: cSel.onde,
+      seguindo: !!seguindo[s.canalSel], seguirRot: seguindo[s.canalSel] ? 'Siguiendo' : 'Seguir',
+      seguir: () => seguirCriador(s.canalSel),
+      privNota: 'Solo ' + cSel.ela + ' ve quién sigue el canal y quién guarda más fichas ' + cSel.dela + '. Nadie ve números.',
+      temQuatro: !!cSel.quatro, quatro: () => ir('quatro'),
+      fichas: cSel.fichas.map((f) => ({
+        nome: f.nome, linha: f.linha, tx: f.tx, on: !!s.guardMundo[f.id],
+        guardarRot: s.guardMundo[f.id] ? 'En tu Estante' : 'Guardar en la Estante', guardar: () => guardarMundo(f.id)
+      })),
+      listas: cSel.listas.map((id) => ({ nome: listasMundo[id].nome, linha: listasMundo[id].rot, abrir: () => abrirLista(id) })),
+      temAgenda: !!cSel.agenda, agenda: cSel.agenda
+    };
+
+    const lSel = listasMundo[s.listaSel] || listasMundo.brasa;
+    const lt = {
+      rot: 'Lista · ' + lSel.rot, nome: lSel.nome, quem: 'de ' + autorDe(lSel),
+      temPago: !!lSel.pago, pagoT: lSel.pago ? 'Pagado por ' + lSel.pago : '',
+      porque: lSel.porque,
+      itens: lSel.itens.map((x, i) => ({ n: String(i + 1).padStart(2, '0'), t: x.t, s: x.s })),
+      seguindo: !!s.listasSeg[s.listaSel], seguirRot: s.listasSeg[s.listaSel] ? 'Siguiendo la lista' : 'Seguir la lista',
+      seguir: () => seguirLista(s.listaSel),
+      temCanal: !!lSel.autor, verCanalRot: lSel.autor ? 'Ver el canal de ' + criadores[lSel.autor].nome : '',
+      verCanal: () => { if (lSel.autor) abrirCanal(lSel.autor); },
+      nota: lSel.pago ? 'Lista patrocinada: el "Pagado por" aparece siempre, y la marca no firma sellos.' : 'Seguir guarda la lista en tu Estante. La receta de la casa no entra en ninguna lista: solo fichas personales, técnicas y cursos.'
+    };
+
+    const qm = {
+      nota: 'La base de datos cruzó tus fichas y la carta del Bar Salitre con las fichas de Lucía y armó seis cócteles para la noche en que el Bar Brasa viene al Bar Salitre.',
+      drinks: [
+        { autor: 'Tuyo · personal', nome: 'Sour de pera y salvia', linha: 'copa coupe · sin hielo · elaboración: jarabe de pera', estacao: 'coupe' },
+        { autor: 'Tuyo · personal', nome: 'Martini de aceituna gordal', linha: 'copa coupe · sin hielo · sin elaboración', estacao: 'coupe' },
+        { autor: 'De la carta del Bar Salitre', nome: 'Shrub de jengibre', linha: 'vaso alto · hielo en cubos · elaboración: shrub', estacao: 'alto' },
+        { autor: 'De Lucía', nome: 'Milk punch clarificado', linha: 'vaso bajo · hielo en bloque · elaboración: 24 h en la nevera', estacao: 'baixo' },
+        { autor: 'De Lucía', nome: 'Old fashioned de higo', linha: 'vaso bajo · hielo en bloque · elaboración: jarabe de higo', estacao: 'baixo' },
+        { autor: 'De Lucía', nome: 'Spritz sin alcohol de naranja amarga', linha: 'copa de vino · hielo en cubos · elaboración: cordial', estacao: 'vinho' }
+      ],
+      razoes: [
+        { t: 'Tres cócteles de cada uno, para que el público conozca las dos casas.' },
+        { t: 'Uno sin alcohol en la carta.' },
+        { t: 'De tu lado, dos fichas personales y una de la carta del Bar Salitre, que recibe la noche. La receta de cada casa se queda en la casa: Lucía ve el cóctel, no la ficha.' },
+        { t: '5 elaboraciones antes del turno: 2 de tu lado (jarabe de pera y shrub) y 3 de Lucía (milk punch, jarabe de higo y cordial).' }
+      ],
+      enviada: !!s.quatroEnviada,
+      mandarRot: s.quatroEnviada ? 'Propuesta enviada a Lucía' : 'Enviar la propuesta a Lucía',
+      mandar: () => set({ quatroEnviada: true, aviso: 'En la app, Lucía recibe la propuesta y puede cambiar cócteles. Nada entra en la carta sin el ok de los dos.' })
     };
 
     // Técnica
@@ -1655,7 +2009,7 @@ class Component extends DCLogic {
       faltaTxt: (conf.length === 1 ? 'Falta un colega.' : 'Faltan dos colegas.') + ' En el prototipo, la comprobación llega al momento; en la app, el colega confirma en su móvil.'
     };
 
-    const titulos = { tecnica: 'Técnica · ' + t.cod, turma: 'Curso · ' + tc.cod, aula: 'Clase 1 · ESC-07', material: 'Biblioteca', plano: 'Escuela DROPP', assinatura: 'Mi suscripción', classico: 'Archivo · ' + a.cod, escrever: 'Escribir en la Ciudad', compartilhar: 'Listo para Instagram', denunciar: 'Denunciar', privacidade: 'Qué va a la Ciudad' };
+    const titulos = { tecnica: 'Técnica · ' + t.cod, turma: 'Curso · ' + tc.cod, aula: 'Clase 1 · ESC-07', material: 'Biblioteca', plano: 'Escuela DROPP', assinatura: 'Mi suscripción', classico: 'Archivo · ' + a.cod, escrever: 'Escribir en la Ciudad', compartilhar: 'Listo para Instagram', denunciar: 'Denunciar', privacidade: 'Qué va a la Ciudad', canal: 'Canal', lista: 'Lista', quatro: 'Carta a cuatro manos' };
     const principal = s.tela === 'principal';
 
     return {
@@ -1676,7 +2030,11 @@ class Component extends DCLogic {
       tEscola: principal && s.aba === 'escola',
       tEstante: principal && s.aba === 'estante',
       tCidade: principal && s.aba === 'cidade',
-      tFeed: principal && s.aba === 'cidade' && s.cidVer !== 'agenda',
+      tFeed: principal && s.aba === 'cidade' && s.cidVer !== 'agenda' && s.cidVer !== 'mundo',
+      tMundo: principal && s.aba === 'cidade' && s.cidVer === 'mundo',
+      tCanal: s.tela === 'canal',
+      tLista: s.tela === 'lista',
+      tQuatro: s.tela === 'quatro',
       tAgenda: principal && s.aba === 'cidade' && s.cidVer === 'agenda',
       tEscrever: s.tela === 'escrever',
       tCompartilhar: s.tela === 'compartilhar',
@@ -1702,6 +2060,11 @@ class Component extends DCLogic {
       sh: sh,
       dn: dn,
       pv: pv,
+      mu: mu,
+      cd: cd,
+      ca: ca,
+      lt: lt,
+      qm: qm,
       regua: regua,
       tec: tec,
       tu: tu,
